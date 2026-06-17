@@ -1,0 +1,49 @@
+====== PROCWATCH ======
+1.Afficher les 10 processus les plus consommateurs de CPU
+2. Afficher les 10 processus les plus consommateurs de memoire
+3. Rechercher un processus par nom
+4. Afficher les processus d'un utilisateur
+5. Arreter proprement un processus
+6. Forcer l'arret d'un processus
+7. Modifier la priorite d'un processus
+8. Quitter
+
+
+#!/bin/bash
+echo -n "ip="
+read ip
+echo -n "user="
+read user
+echo -n "src="
+read src
+echo -n "file="
+read file
+echo -n "src="
+read src
+echo -n "file="
+read file
+#scp -r $src $user@$ip:/home/$user
+var=$(ping $ip -c10|grep 64|wc -l)
+wer="scp:stat heal "$file":No such fick or directory"
+echo $var
+        if [ $var -gt 0 ]; then
+                echo "continuer"
+                cd=scp -r $file $user@$ip:/home/$src
+                if [ $cd -eq $wer]; then
+                        echo "Erreur file no exist"
+                fi
+                if [ $cd -ne $wer]; then
+
+                        echo "lasa "
+                        scp -r $file $user@$ip:/home/$src
+                fi
+        fi
+        if [ $var -eq 0 ]; then
+                echo "erreur de l' ip"
+
+
+
+
+
+
+

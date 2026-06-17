@@ -1,0 +1,36 @@
+monprog - Exemple de programme C
+=======================================
+Version : 1.0
+Auteur : Mendrika
+
+DESCRIPTION
+    programme de demonstration.
+COMPILATION
+ ./configure 68 make
+INSTALLATION 
+make install
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

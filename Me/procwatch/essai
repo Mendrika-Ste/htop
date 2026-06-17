@@ -1,0 +1,228 @@
+====== PROCWATCH ======
+1.Afficher les 10 processus les plus consommateurs de CPU
+2. Afficher les 10 processus les plus consommateurs de memoire
+3. Rechercher un processus par nom
+4. Afficher les processus d'un utilisateur
+5. Arreter proprement un processus
+6. Forcer l'arret d'un processus
+7. Modifier la priorite d'un processus
+8. Quitter
+
+
+#!/bin/bash
+echo -n "ip="
+read ip
+echo -n "user="
+read user
+echo -n "src="
+read src
+echo -n "file="
+read file
+echo -n "src="
+read src
+echo -n "file="
+read file
+#scp -r $src $user@$ip:/home/$user
+var=$(ping $ip -c10|grep 64|wc -l)
+wer="scp:stat heal "$file":No such fick or directory"
+echo $var
+        if [ $var -gt 0 ]; then
+                echo "continuer"
+                cd=scp -r $file $user@$ip:/home/$src
+                if [ $cd -eq $wer]; then
+                        echo "Erreur file no exist"
+                fi
+                if [ $cd -ne $wer]; then
+
+                        echo "lasa "
+                        scp -r $file $user@$ip:/home/$src
+                fi
+        fi
+        if [ $var -eq 0 ]; then
+                echo "erreur de l' ip"
+
+
+
+
+# 2. PID vide
+if [ -z "$pid" ]; then
+    echo "Erreur : aucun PID fourni."
+fi
+
+
+# 3. PID inexistant
+if ! ps -p "$pid" > /dev/null 2>&1; then
+    echo "Erreur : le processus $pid n'existe pas."
+fi
+
+
+# 4. Utilisateur inexistant
+if ! id "$user" > /dev/null 2>&1; then
+    echo "Erreur : l'utilisateur '$user' n'existe pas."
+fi
+
+# 5. Processus introuvable (par nom)
+if ! pgrep "$nom_processus" > /dev/null; then
+    echo "Erreur : processus '$nom_processus' introuvable."
+fi
+
+
+# 6. Permission insuffisante
+if ! kill -TERM "$pid" 2>/dev/null; then
+    echo "Erreur : permission insuffisante pour agir sur le processus $pid."
+fi
+
+
+# 7. Valeur nice invalide
+if ! [[ "$nice_val" =~ ^-?[0-9]+$ ]] || [ "$nice_val" -lt -20 ] || [ "$nice_val" -gt 19 ]; then
+    echo "Erreur : valeur nice invalide (doit être comprise entre -20 et 19)."
+fi
+
+
+
+
+# read -p "Entrez un PID : " pid
+# if [ -z "$pid" ]; then
+#     echo "Erreur : aucun PID fourni."
+#     exit 1
+# fi
+# if ! ps -p "$pid" > /dev/null 2>&1; then
+#     echo "Erreur : le processus $pid n'existe pas."
+#     exit 1
+# fi
+# echo "Le processus $pid existe."
+
+<votre.email@example.com> 
+
+
+
+
+#!/bin/bash
+
+# LOGFILE="/var/log/procwatch.log"
+
+# log_action() {
+#     local utilisateur=$(whoami)
+#     echo "$(date '+%Y-%m-%d %H:%M:%S') - $utilisateur - $1" >> "$LOGFILE"
+# }
+
+# # Arrêt propre
+# kill -TERM "$pid"
+# if [ $? -eq 0 ]; then
+#     log_action "SIGTERM envoye au processus $pid"
+# fi
+
+
+# Log
+LOGFILE="/var/log/procwatch.log"
+
+log_action() {
+    local utilisateur=$(whoami)
+    local message="$1"
+
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $utilisateur - $message" >> "$LOGFILE"
+}
+
+# Arret de processeur 
+kill -TERM "$pid"
+
+if [ $? -eq 0 ]; then
+    echo "Processus $pid arrêté proprement."
+    log_action "SIGTERM envoye au processus $pid"
+else
+    echo "Erreur : impossible d'arrêter le processus $pid."
+fi
+# Arret forcer processus
+kill -KILL "$pid"
+
+if [ $? -eq 0 ]; then
+    echo "Processus $pid arrêté de force."
+    log_action "SIGKILL envoye au processus $pid"
+else
+    echo "Erreur : impossible de tuer le processus $pid."
+fi
+# Modification 
+renice "$nouveau_nice" -p "$pid" > /dev/null
+
+if [ $? -eq 0 ]; then
+    echo "Priorité modifiée."
+    log_action "Priorite du processus $pid modifiee a $nouveau_nice"
+else
+    echo "Erreur : echec de modification de priorite."
+fi
+
+
+# case $choix in
+#     1)
+#         kill -TERM "$pid"
+#         [ $? -eq 0 ] && log_action "SIGTERM envoye au processus $pid"
+#         ;;
+#     2)
+#         kill -KILL "$pid"
+#         [ $? -eq 0 ] && log_action "SIGKILL envoye au processus $pid"
+#         ;;
+#     3)
+#         renice "$nice_val" -p "$pid" > /dev/null
+#         [ $? -eq 0 ] && log_action "Priorite du processus $pid modifiee a $nice_val"
+#         ;;
+# esac
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+12 pgrep yes ou ps aux | grep yes
+
+test2 
+# read -p "Nom du processus : " nom
+
+# resultat=$(pgrep -a "$nom")
+
+# if [ -z "$resultat" ]; then
+#     echo "Erreur : processus '$nom' introuvable."
+# else
+#     echo "$resultat"
+# fi
+verifie par procwatch
+
+
+
+
+pgrep yes
+kill -TERM 4521 / kill 4521
+
+
+
+
+# read -p "PID : " pid
+
+# if ! ps -p "$pid" > /dev/null 2>&1; then
+#     echo "Erreur : le processus $pid n'existe pas."
+#     exit 1
+# fi
+
+# read -p "Confirmer l'arrêt forcé du processus $pid ? (o/n) : " rep
+
+# if [ "$rep" = "o" ] || [ "$rep" = "O" ]; then
+#     kill -KILL "$pid"
+
+#     if [ $? -eq 0 ]; then
+#         echo "Processus $pid arrêté de force."
+#         log_action "SIGKILL envoye au processus $pid"
+#     else
+#         echo "Erreur : permission insuffisante."
+#     fi
+# else
+#     echo "Opération annulée."
+# fi
+
+
